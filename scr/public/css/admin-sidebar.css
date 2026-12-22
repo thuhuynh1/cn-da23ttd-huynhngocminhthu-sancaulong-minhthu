@@ -1,0 +1,332 @@
+/**
+ * Admin Sidebar CSS
+ * Styling cho sidebar navigation bên trái
+ */
+
+:root {
+    --sidebar-width: 280px;
+    --sidebar-bg: #212529;
+    --sidebar-border: #495057;
+}
+
+.sidebar-admin-close {
+    flex: 0 0 auto;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Sidebar Styling */
+.sidebar-admin {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: var(--sidebar-bg);
+    color: white;
+    padding-top: 0;
+    overflow-y: auto;
+    z-index: 1030;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Sidebar Header */
+.sidebar-admin .sidebar-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--sidebar-border);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-admin .sidebar-header h5 {
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Navigation Items */
+.sidebar-admin .nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-admin .nav-item,
+.sidebar-admin .collapse {
+    width: 100%;
+    min-width: 0;
+}
+
+.sidebar-admin .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-admin .nav-link i {
+    width: 20px;
+    flex: 0 0 20px;
+    text-align: center;
+}
+
+.sidebar-admin .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white !important;
+    padding-left: 1.25rem;
+    box-shadow: inset 3px 0 0 #198754;
+}
+
+.sidebar-admin .nav-link.active {
+    background-color: #198754;
+    color: white !important;
+    box-shadow: inset 3px 0 0 #0d6633;
+}
+
+/* Nested Menu (Collapsible) */
+.sidebar-admin .nav.flex-column.ms-3 {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-left: 3px solid var(--sidebar-border);
+    margin-left: 0.75rem !important;
+    padding-left: 0.5rem !important;
+    width: calc(100% - 0.75rem);
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+}
+
+.sidebar-admin .nav.flex-column.ms-3 .nav-link {
+    padding-left: 1.5rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.sidebar-admin .nav.flex-column.ms-3 .nav-link:hover {
+    padding-left: 1.75rem;
+    color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.sidebar-admin .nav.flex-column.ms-3 .nav-link.active {
+    background-color: rgba(25, 135, 84, 0.2);
+    color: #28a745 !important;
+}
+
+/* Collapse Button */
+.sidebar-admin button.nav-link {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    justify-content: space-between;
+}
+
+.sidebar-admin button.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-admin button.nav-link .bi-chevron-down {
+    transition: transform 0.2s ease;
+}
+
+.sidebar-admin button.nav-link[aria-expanded="true"] .bi-chevron-down {
+    transform: rotate(-180deg);
+}
+
+/* Sidebar Footer */
+.sidebar-admin .sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--sidebar-border);
+    background-color: rgba(0, 0, 0, 0.2);
+    margin-top: auto;
+}
+
+.sidebar-admin .sidebar-footer small {
+    display: block;
+}
+
+.sidebar-admin .sidebar-footer .btn-outline-danger {
+    border-color: #dc3545;
+    color: #dc3545;
+    padding: 0.25rem 0.5rem;
+}
+
+.sidebar-admin .sidebar-footer .btn-outline-danger:hover {
+    background-color: #dc3545;
+}
+
+/* Main Content Area */
+main {
+    flex-grow: 1;
+    transition: margin-left 0.3s ease;
+}
+
+.admin-shell {
+    min-width: 0;
+    flex: 1 0 auto;
+}
+
+.admin-main {
+    min-width: 0;
+    margin-left: var(--sidebar-width);
+}
+
+.admin-topbar {
+    min-height: 56px;
+}
+
+.admin-sidebar-toggle {
+    display: none;
+}
+
+.admin-sidebar-backdrop {
+    display: none;
+}
+
+.notification-menu {
+    list-style: none;
+}
+
+.notification-menu .nav-link {
+    min-height: 38px;
+}
+
+.notification-count {
+    position: absolute;
+    top: -0.15rem;
+    right: -0.2rem;
+    font-size: 0.65rem;
+}
+
+.notification-dropdown {
+    width: min(22rem, calc(100vw - 2rem));
+    max-height: min(75vh, 34rem);
+}
+
+.notification-dropdown-list {
+    max-height: min(55vh, 25rem);
+    overflow-y: auto;
+}
+
+.notification-item-form {
+    margin: 0;
+}
+
+.notification-item {
+    white-space: normal;
+}
+
+.table-responsive {
+    max-width: 100%;
+}
+
+.admin-main .container-fluid {
+    min-width: 0;
+}
+
+.form-control,
+.form-select,
+.btn {
+    min-height: 38px;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* Scrollbar Styling */
+.sidebar-admin::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-admin::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.sidebar-admin::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.sidebar-admin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    :root {
+        --sidebar-width: 280px;
+    }
+
+    .sidebar-admin {
+        width: var(--sidebar-width);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-admin {
+        width: min(300px, 85vw);
+        max-width: 85vw;
+        height: 100dvh;
+        padding-top: 0;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        z-index: 1055;
+        overflow-x: hidden;
+    }
+
+    .admin-sidebar-open .sidebar-admin {
+        transform: translateX(0);
+    }
+
+    .admin-sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: rgba(0, 0, 0, 0.45);
+        cursor: pointer;
+    }
+
+    .admin-sidebar-open .admin-sidebar-backdrop {
+        display: block;
+    }
+
+    .admin-sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .admin-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 1040;
+    }
+
+    .notification-dropdown {
+        position: fixed !important;
+        top: 3.5rem !important;
+        right: 0.5rem !important;
+        left: auto !important;
+        transform: none !important;
+    }
+}

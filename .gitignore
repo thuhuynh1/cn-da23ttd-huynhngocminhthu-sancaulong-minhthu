@@ -1,0 +1,65 @@
+# IDE
+.DS_Store
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Composer
+scr/vendor
+scr/composer.lock
+
+# Environment (bí mật)
+.env
+scr/.env
+scr/.env.local
+scr/.env.*.php
+
+# Runtime (cache, log, upload)
+scr/writable/cache/*
+scr/writable/logs/*
+scr/writable/session/*
+scr/writable/debugbar/*
+scr/public/uploads/*
+!scr/public/uploads/.gitkeep
+!scr/public/uploads/.htaccess
+
+# Logs & temp
+*.log
+*.tmp
+*.bak
+*.old
+
+# Windows/Mac
+Thumbs.db
+.DS_Store
+
+# Dev/test credentials
+tools/dev/*credential*
+*.ps1.credential
+
+# Local data exports (contain personal data and password hashes)
+setup/infinityfree-data.sql
+setup/infinityfree-restore-users-payments.sql
+setup/infinityfree-uploads.zip
+/sancaulong-infinityfree-deploy-full.zip
+/sancaulong-static-pages-save-fix.zip
+
+# Upload ảnh thật của người dùng (không đưa lên Git)
+scr/public/uploads/courts/*
+!scr/public/uploads/courts/.gitkeep
+scr/public/uploads/services/*
+!scr/public/uploads/services/.gitkeep
+
+# File zip deploy
+*.zip
+
+# TestDataSeeder (file seeder test)
+scr/app/Database/Seeds/TestDataSeeder.php
+
+# writable uploads
+scr/writable/uploads/*
+!scr/writable/uploads/index.html
+
+.env

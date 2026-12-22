@@ -1,0 +1,312 @@
+/* General Styles */
+:root {
+    --primary-color: #2C3E50;
+    --secondary-color: #3498DB;
+    --success-color: #27AE60;
+    --danger-color: #E74C3C;
+    --warning-color: #F39C12;
+    --light-bg: #ECF0F1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+main {
+    min-height: calc(100vh - 60px - 200px);
+    min-width: 0;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
+}
+
+.card-img-top {
+    max-width: 100%;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border-radius: 0.5rem;
+    border: 1px solid #ddd;
+    min-height: 38px;
+}
+
+.btn {
+    min-height: 38px;
+}
+
+.table-responsive {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: inset -10px 0 12px -12px rgba(33, 37, 41, 0.75);
+}
+
+.notification-menu {
+    list-style: none;
+}
+
+.notification-menu .nav-link {
+    min-height: 38px;
+}
+
+.notification-count {
+    position: absolute;
+    top: -0.15rem;
+    right: -0.2rem;
+    font-size: 0.65rem;
+}
+
+.notification-dropdown {
+    width: min(22rem, calc(100vw - 2rem));
+    max-height: min(75vh, 34rem);
+}
+
+.notification-dropdown-list {
+    max-height: min(55vh, 25rem);
+    overflow-y: auto;
+}
+
+.notification-item-form {
+    margin: 0;
+}
+
+.notification-item {
+    white-space: normal;
+}
+
+.admin-sidebar-backdrop {
+    display: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* Tables */
+.table {
+    background-color: white;
+}
+
+.table thead th {
+    border-bottom: 2px solid #ddd;
+    font-weight: 600;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Badges */
+.badge {
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+    border-radius: 0.25rem;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: var(--success-color);
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-danger {
+    border-left-color: var(--danger-color);
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-warning {
+    border-left-color: var(--warning-color);
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.alert-info {
+    border-left-color: var(--secondary-color);
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    border-top: 1px solid #ddd;
+}
+
+footer a {
+    color: #aaa;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar-nav {
+        padding-top: 1rem;
+    }
+
+    h1, h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .table-responsive.responsive-cards-container {
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    .responsive-cards,
+    .responsive-cards tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .responsive-cards thead {
+        display: none;
+    }
+
+    .responsive-cards tbody tr {
+        display: block;
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.35rem rgba(0, 0, 0, 0.08);
+    }
+
+    .responsive-cards tbody td {
+        display: flex;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        border: 0;
+        border-bottom: 1px solid #e9ecef;
+        text-align: left !important;
+        overflow-wrap: anywhere;
+    }
+
+    .responsive-cards tbody td::before {
+        flex: 0 0 38%;
+        max-width: 38%;
+        color: #495057;
+        font-weight: 600;
+        content: attr(data-label);
+    }
+
+    .responsive-cards tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .responsive-cards tbody td[colspan] {
+        display: block;
+    }
+
+    .responsive-cards tbody td[colspan]::before {
+        content: none;
+    }
+
+    .responsive-cards tbody td[data-label="Thao tác"] {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .responsive-cards tbody td[data-label="Thao tác"]::before {
+        display: block;
+        flex: 0 0 100%;
+        max-width: none;
+        margin-bottom: 0.35rem;
+    }
+
+    .responsive-cards tbody td form {
+        display: inline-flex !important;
+        flex-wrap: wrap;
+        max-width: 100%;
+        vertical-align: middle;
+    }
+
+    .responsive-cards .btn {
+        max-width: 100%;
+        margin: 0.1rem;
+    }
+
+    .responsive-cards tbody td[data-label="Thao tác"] .btn {
+        white-space: nowrap;
+    }
+}
+
+/* Loading Spinner */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
